@@ -7,25 +7,27 @@ package com.trevorism.gcloud
 this.metaClass.mixin(cucumber.api.groovy.Hooks)
 this.metaClass.mixin(cucumber.api.groovy.EN)
 
+String baseUrl = System.getenv("ACCEPTANCE_BASE_URL") ?: "http://draw.trevorism.com"
+
 def contextRootContent
 def pingContent
 
 Given(/the testing application is alive/) {  ->
     try{
-        new URL("http://draw.trevorism.com/api/ping").text
+        new URL("${baseUrl}/api/ping").text
     }
     catch (Exception ignored){
         Thread.sleep(10000)
-        new URL("http://draw.trevorism.com/api/ping").text
+        new URL("${baseUrl}/api/ping").text
     }
 }
 
 When(/I navigate to {word}/) { String url ->
-    contextRootContent = new URL(url).text
+    contextRootContent = new URL("${baseUrl}/api").text
 }
 
 When(/I navigate to \\/ping on {word}/) { String url ->
-    pingContent = new URL("${url}/ping").text
+    pingContent = new URL("${baseUrl}/api/ping").text
 }
 
 Then(/the API returns a link to the help page/) {  ->
